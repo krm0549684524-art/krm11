@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#30251e">
+  <title>اتصل بنا | المنزل الراقي</title>
+  <link rel="icon" type="image/png" href="./media/kj.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --wood: #30251e;
+      --wood-light: #5b4435;
+      --beige: #fbf8f2;
+      --border: #c9ad8b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--beige);
+      color: var(--wood);
+      font: 1rem/1.7 Tahoma, Arial, sans-serif;
+    }
+
+    header { border-bottom: 1px solid #e6d8c5; }
+
+    .header-content {
+      width: min(100% - 32px, 960px);
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .brand img {
+      object-fit: contain;
+      border-radius: 15px 15px 15px 4px;
+    }
+
+    .back-link {
+      color: var(--wood-light);
+      font-size: .875rem;
+      text-underline-offset: 4px;
+    }
+
+    main {
+      width: min(100% - 32px, 540px);
+      margin: clamp(24px, 7vw, 72px) auto;
+      padding: clamp(20px, 5vw, 40px);
+      background: #fff;
+      border: 1px solid #e6d8c5;
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(48, 37, 30, .10);
+    }
+
+    h1 { margin: 0 0 6px; }
+    p { margin: 0 0 24px; color: var(--wood-light); }
+
+    form { display: grid; gap: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+    input, textarea, button {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    input, textarea {
+      padding: 10px 12px;
+      color: inherit;
+      background: var(--beige);
+      border: 1px solid var(--border);
+    }
+
+    textarea { resize: vertical; }
+
+    button {
+      padding: 10px 16px;
+      border: 1px solid var(--wood);
+      background: var(--wood);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--wood-light); }
+
+    :focus-visible {
+      outline: 2px solid var(--wood-light);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a class="brand" href="./index.html">
+        <img src="./media/kj.png" alt="" width="46" height="46">
+        المنزل الراقي
+      </a>
+      <a class="back-link" href="./index.html">العودة للرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>اتصل بنا</h1>
+    <p id="contact-help">اكتب اسمك وطلبك، ثم راجع الرسالة وأرسلها من واتساب.</p>
+
+    <form id="contact-form" method="post" aria-describedby="contact-help">
+      <div>
+        <label for="sender-name">اسم المرسل</label>
+        <input id="sender-name" name="sender" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="request-message">نص الطلب</label>
+        <textarea id="request-message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit">إرسال وتواصل</button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const senderInput = document.getElementById('sender-name');
+    const messageInput = document.getElementById('request-message');
+
+    form.addEventListener('input', event => {
+      event.target.setCustomValidity('');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const sender = senderInput.value.trim();
+      const request = messageInput.value.trim();
+
+      senderInput.setCustomValidity(sender ? '' : 'يرجى كتابة اسم المرسل.');
+      messageInput.setCustomValidity(request ? '' : 'يرجى كتابة نص الطلب.');
+      if (!form.reportValidity()) return;
+
+      const message = `اسم المرسل: ${sender}\n\nنص الطلب:\n${request}`;
+      window.location.assign(`https://wa.me/966558488833?text=${encodeURIComponent(message)}`);
+    });
+  </script>
+</body>
+</html>
